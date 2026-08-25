@@ -75,10 +75,19 @@ obecnou nechá jako fallback pro zbytek webu.
 
 ## 6. Structured data (JSON-LD)
 
-Tři schémata jsou v `app/page.tsx` (ne v layoutu!) — schválně, protože
+Čtyři schémata jsou v `app/page.tsx` (ne v layoutu!) — schválně, protože
 mají platit **jen pro homepage**, ne pro každou budoucí podstránku:
 
 - **`Person`** — jméno, pozice, kontakt, `sameAs` odkaz na LinkedIn.
+  Má `"@id": "{siteUrl}#person"` a `image` jako plnohodnotný `ImageObject`
+  (skutečné rozměry 864×1184, `caption`) místo prosté URL — pomáhá
+  Googlu jednoznačně spárovat fotku s konkrétní osobou (Google Image
+  Search, Knowledge Panel).
+- **`ProfilePage`** — obaluje `Person` přes `mainEntity: { "@id": ... }`
+  (cross-reference na `Person` blok, ne duplicitní data). Google má pro
+  osobní profilové/vizitkové weby specifický typ strukturovaných dat
+  (Profile rich result) — proto přidáno navíc k `Person` samotnému.
+  `dateCreated` je datum prvního commitu webu, ne vymyšlené.
 - **`Organization`** — reprezentuje Tomáše jako podnikatelský subjekt
   (IČO 03356116, uvedeno přes `identifier`/`PropertyValue`, protože
   schema.org nemá vlastní property pro české IČO).

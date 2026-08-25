@@ -1,20 +1,36 @@
 import Image from "next/image";
 
 const siteUrl = "https://www.tomasregner.cz";
+const personId = `${siteUrl}#person`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": personId,
   name: "Tomáš Regner",
   jobTitle: ["UX Designer", "UX architekt", "E-commerce konzultant", "Projekt manager"],
   description:
     "UX designér, UX architekt a e-commerce konzultant s 17+ lety zkušeností v UX designu.",
   url: siteUrl,
-  image: `${siteUrl}/tomas-regner.png`,
+  image: {
+    "@type": "ImageObject",
+    url: `${siteUrl}/tomas-regner.png`,
+    contentUrl: `${siteUrl}/tomas-regner.png`,
+    width: 864,
+    height: 1184,
+    caption: "Tomáš Regner, UX designer a e-commerce konzultant",
+  },
   email: "info@tomasregner.cz",
   telephone: "+420739418088",
   sameAs: ["https://www.linkedin.com/in/tomas-regner/"],
   knowsAbout: ["UX design", "UX architektura", "E-commerce", "Projektové řízení"],
+};
+
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  dateCreated: "2026-07-20",
+  mainEntity: { "@id": personId },
 };
 
 const organizationJsonLd = {
@@ -62,6 +78,10 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
       />
       <script
         type="application/ld+json"
